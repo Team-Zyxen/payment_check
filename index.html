@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureView CCTV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo-block">
+            <img src="/assets/logo-placeholder.svg" alt="SecureView CCTV logo">
+            <span>SecureView</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#features">Why Us</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+            </ul>
+        </nav>
+        <button class="cart-toggle" aria-label="Open shopping cart" data-cart-toggle>
+            Cart <span class="cart-count" data-cart-count>0</span>
+        </button>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <p class="eyebrow">Trusted Security Since 2010</p>
+                <h1>Intelligent CCTV & Surveillance Solutions</h1>
+                <p>Protect every inch of your property with crystal-clear video, smart alerts, and enterprise-grade reliability.</p>
+                <div class="hero-actions">
+                    <a href="#products" class="btn primary">Shop Cameras</a>
+                    <button class="btn ghost" data-cart-toggle>View Cart</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="/assets/hero.jpg" alt="Security camera installation">
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <h2>Why Choose SecureView</h2>
+            <div class="feature-grid">
+                <article>
+                    <div class="icon-circle">🔒</div>
+                    <h3>24/7 Monitoring</h3>
+                    <p>Always-on surveillance with secure remote access and instant alerts.</p>
+                </article>
+                <article>
+                    <div class="icon-circle">⚡</div>
+                    <h3>Easy Install</h3>
+                    <p>Plug-and-play hardware plus professional setup guides and support.</p>
+                </article>
+                <article>
+                    <div class="icon-circle">💬</div>
+                    <h3>Expert Support</h3>
+                    <p>Certified technicians ready to design, deploy, and maintain systems.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="products" class="products">
+            <div class="products-header">
+                <div>
+                    <h2>Featured Products</h2>
+                    <p>High-performance cameras, DVRs, and accessories for every location.</p>
+                </div>
+                <div class="filters">
+                    <label>
+                        <span class="sr-only">Filter by category</span>
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="Camera">Camera</option>
+                            <option value="DVR">DVR</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span class="sr-only">Search products</span>
+                        <input type="search" id="productSearch" placeholder="Search products...">
+                    </label>
+                </div>
+            </div>
+            <div class="product-grid" data-product-grid>
+            </div>
+        </section>
+
+        <section id="testimonials" class="testimonials">
+            <h2>What Customers Say</h2>
+            <div class="testimonial-grid">
+                <blockquote>
+                    <p>“Installation was seamless and the live feed is crystal clear. We finally feel secure.”</p>
+                    <cite>— Priya M., Retail Owner</cite>
+                </blockquote>
+                <blockquote>
+                    <p>“SecureView helped us upgrade every camera in one weekend. Outstanding support!”</p>
+                    <cite>— Arjun K., Facility Manager</cite>
+                </blockquote>
+            </div>
+        </section>
+    </main>
+
+    <aside class="cart-drawer" aria-label="Shopping cart" data-cart-drawer>
+        <button class="cart-close" aria-label="Close cart" data-cart-toggle>&times;</button>
+        <h2>Your Cart</h2>
+        <div class="cart-items" data-cart-items></div>
+        <div class="cart-summary">
+            <div class="summary-line">
+                <span>Subtotal</span>
+                <span data-cart-subtotal>₹0</span>
+            </div>
+            <div class="summary-line">
+                <span>Tax (18%)</span>
+                <span data-cart-tax>₹0</span>
+            </div>
+            <div class="summary-line total">
+                <span>Grand Total</span>
+                <span data-cart-total>₹0</span>
+            </div>
+            <button class="btn primary" data-checkout>Checkout</button>
+        </div>
+        <div class="cart-empty" data-cart-empty hidden>
+            <p>Your cart is empty.</p>
+            <a href="#products" class="btn primary">Shop Cameras</a>
+        </div>
+    </aside>
+
+    <div class="toast-container" aria-live="polite" aria-atomic="true"></div>
+    <div class="sr-only" aria-live="assertive" data-cart-live></div>
+
+    <footer class="site-footer">
+        <div>
+            <h3>SecureView CCTV</h3>
+            <p>Email: support@secureview.in</p>
+            <p>Phone: +91 98765 43210</p>
+        </div>
+        <div>
+            <p>We install pan-India with certified technicians.</p>
+            <div class="socials">
+                <a href="#" aria-label="Facebook">Fb</a>
+                <a href="#" aria-label="Twitter">Tw</a>
+                <a href="#" aria-label="LinkedIn">Ln</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="checkout-backdrop" class="checkout-backdrop" hidden></div>
+
+    <div id="checkout-modal" class="checkout-modal" hidden>
+        <div class="checkout-modal__dialog">
+            <button
+                type="button"
+                id="checkout-close"
+                class="checkout-modal__close"
+                aria-label="Close checkout"
+            >
+                &times;
+            </button>
+
+            <h2>Checkout</h2>
+
+            <form id="checkout-form" class="checkout-form">
+                <div class="checkout-form__section">
+                    <h3>Contact details</h3>
+                    <label>
+                        Full name
+                        <input type="text" id="buyer-name" required>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" id="buyer-email" required>
+                    </label>
+                    <label>
+                        Phone (optional)
+                        <input type="tel" id="buyer-phone">
+                    </label>
+                </div>
+
+                <div class="checkout-form__section">
+                    <h3>Order summary</h3>
+                    <p>
+                        Subtotal:
+                        <strong id="checkout-subtotal">₹0</strong>
+                    </p>
+                    <p>
+                        Tax (18%):
+                        <strong id="checkout-tax">₹0</strong>
+                    </p>
+                    <p>
+                        Grand Total:
+                        <strong id="checkout-total">₹0</strong>
+                    </p>
+                </div>
+
+                <button
+                    type="submit"
+                    id="checkout-pay"
+                    class="btn primary"
+                    style="width: 100%;"
+                >
+                    Pay with Razorpay
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="backdrop" data-backdrop></div>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
